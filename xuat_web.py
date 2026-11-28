@@ -40,7 +40,7 @@ for rule in web.app.url_map.iter_rules():
     html = client.get(rule.rule, base_url=BASE_URL).get_data(as_text=True)
 
     # 2. Trang trắc nghiệm: chấm điểm bằng JavaScript thay cho Python
-    if rule.endpoint == "trac_nghiem":
+    if rule.endpoint == "funquizz":
         diem = [[[dk, q] for _, dk, q in cau["lua_chon"]] for cau in web.CAU_HOI]
         html = chen_truoc_body(html, f"""<script>
   const DIEM = {json.dumps(diem)};
@@ -54,15 +54,15 @@ for rule in web.app.url_map.iter_rules():
       q += DIEM[i][chon.value][1];
     }}
     const loai = dk - q >= 3 ? "dk" : q - dk >= 3 ? "q" : "ca_hai";
-    location.href = "{GOC}/ket-qua/" + loai + "/?dk=" + dk + "&q=" + q;
+    location.href = "{GOC}/result/" + loai + "/?dk=" + dk + "&q=" + q;
   }});
 </script>""")
     ghi(rule.rule, html)
 
 # 3. Ba trang kết quả trắc nghiệm, điểm được điền vào bằng JavaScript
 for loai, kq in web.KET_QUA.items():
-    with web.app.test_request_context("/trac-nghiem", base_url=BASE_URL):
-        html = web.render_template("ket_qua.html", kq=kq,
+    with web.app.test_request_context("/funquizz", base_url=BASE_URL):
+        html = web.render_template("result.html", kq=kq,
                                    dk=Markup('<span id="diem-dk">0</span>'),
                                    q=Markup('<span id="diem-q">0</span>'))
     html = chen_truoc_body(html, """<script>
@@ -70,5 +70,5 @@ for loai, kq in web.KET_QUA.items():
   document.getElementById("diem-dk").textContent = p.get("dk") || 0;
   document.getElementById("diem-q").textContent = p.get("q") || 0;
 </script>""")
-    ghi(f"/ket-qua/{loai}/", html)
+    ghi(f"/result/{loai}/", html)
 
