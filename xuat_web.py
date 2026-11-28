@@ -39,7 +39,11 @@ def bao_loi(trang, loi):
     sys.exit(1)
 
 
+da_xuat = []   # các trang đã xuất, để làm sitemap cho Google
+
+
 def ghi(duong_dan, html):
+    da_xuat.append(duong_dan)
     thu_muc = os.path.join(THU_MUC_RA, duong_dan.strip("/"))
     os.makedirs(thu_muc, exist_ok=True)
     with open(os.path.join(thu_muc, "index.html"), "w", encoding="utf-8") as f:
@@ -101,5 +105,16 @@ if trang_quiz and file_ket_qua:
         ghi(f"/result/{loai}/", html)
 else:
     print("⚠️  Không tìm thấy trang trắc nghiệm hoặc file result.html, bỏ qua phần kết quả trắc nghiệm.")
+
+# 4. sitemap.xml: danh sách trang để Google tìm thấy web
+chu = os.environ.get("GITHUB_REPOSITORY", "").split("/")[0].lower()
+if chu:
+    goc_web = f"https://{chu}.github.io{GOC}"
+    cac_dong = "".join(f"  <url><loc>{goc_web}{'/' + d.strip('/') + '/' if d.strip('/') else '/'}</loc></url>\n"
+                       for d in da_xuat if not d.startswith("/result/"))
+    with open(os.path.join(THU_MUC_RA, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + cac_dong + '</urlset>\n')
+    print(f"  ✓ sitemap.xml  ->  {goc_web}/sitemap.xml")
 
 print(f"\nXong! Web tĩnh nằm trong thư mục {THU_MUC_RA}/")
