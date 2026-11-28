@@ -153,19 +153,19 @@ def trang_chu():
     return render_template("home.html")
 
 
-@app.route("/ban-hoi-dong")
-def ban_hoi_dong():
-    return render_template("ban_hoi_dong.html", thanh_vien=BAN_HOI_DONG)
+@app.route("/theboard")
+def theboard():
+    return render_template("theboard.html", thanh_vien=BAN_HOI_DONG)
 
 
-@app.route("/trac-nghiem", methods=["GET", "POST"])
-def trac_nghiem():
+@app.route("/funquizz", methods=["GET", "POST"])
+def funquizz():
     if request.method == "POST":
         dk = q = 0
         for i, cau in enumerate(CAU_HOI):
             chon = request.form.get(f"cau{i}")
             if chon is None:
-                return render_template("trac_nghiem.html", cau_hoi=CAU_HOI,
+                return render_template("funquizz.html", cau_hoi=CAU_HOI,
                                        loi="Make sure you answer all the questions!")
             _, diem_dk, diem_q = cau["lua_chon"][int(chon)]
             dk += diem_dk
@@ -176,8 +176,8 @@ def trac_nghiem():
             loai = "q"
         else:
             loai = "ca_hai"
-        return render_template("ket_qua.html", kq=KET_QUA[loai], dk=dk, q=q)
-    return render_template("trac_nghiem.html", cau_hoi=CAU_HOI)
+        return render_template("result.html", kq=KET_QUA[loai], dk=dk, q=q)
+    return render_template("funquizz.html", cau_hoi=CAU_HOI)
 
 
 @app.route("/about")
@@ -237,12 +237,12 @@ def get_involved():
     return render_template("get_involved.html", sk_gq=sk_gq, nhan_gq=nhan_gq)
 
 
-@app.route("/su-kien")
-def su_kien():
+@app.route("/events")
+def events():
     ds = [sk for sk in SU_KIEN if not sk.get("fundraising")]   # bỏ sự kiện gây quỹ
     for sk in ds:
         sk["nhom_anh"] = lay_album(sk.get("album", ""))
-    return render_template("su_kien.html", su_kien=ds)
+    return render_template("events.html", events=ds)
 
 
 if __name__ == "__main__":
