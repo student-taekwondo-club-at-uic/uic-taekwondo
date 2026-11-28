@@ -192,3 +192,21 @@ h1, h2, h3, .logo, .tl-nam { font-family: "Oswald", "Inter", sans-serif; letter-
 .menu-card { border: 2px solid transparent; border-bottom: 4px solid var(--chinh); }
 .menu-card:hover { border-color: var(--chinh); background: #fef2f2; }
 
+/* ===== Hiệu ứng (animation) ===== */
+@keyframes hien-len { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.hero-overlay { animation: hien-len .9s ease both; }
+
+.hien-dan { opacity: 0; translate: 0 28px; transition: opacity .7s ease var(--tre, 0ms), translate .7s ease var(--tre, 0ms), transform .25s ease, box-shadow .25s ease; }
+.hien-dan.da-hien { opacity: 1; translate: none; }
+
+.card:hover, .tl-the:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
+.tl-the { transition: transform .25s ease, box-shadow .25s ease; }
+.event > img { transition: transform .5s ease; }
+.event:hover > img { transform: scale(1.05); }
+.btn { transition: transform .15s ease, opacity .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hien-dan { opacity: 1; translate: none; }
+}

@@ -49,7 +49,7 @@ GIAI_DOAN = [
      "mo_ta": "Building connections, strengthening our team, and making memories.",
      "album": "2025",
      "ban_hoi_dong": [
-         {"ten": "Miguel Mendoza", "chuc_vu": "Coach", "anh": "2025-coach.png"},
+         {"ten": "Miguel Mendoza", "chuc_vu": "Instructor", "anh": "2025-coach.png"},
          {"ten": "Jida Sulieman", "chuc_vu": "Co-president", "anh": "2025-president.png"},
          {"ten": "Jeanna Vasquez", "chuc_vu": "Co-president", "anh": "2025-co-president.png"},
          {"ten": "Eunice Kim", "chuc_vu": "Vice president", "anh": "2025-vice-president.png"},
@@ -68,6 +68,7 @@ GIAI_DOAN = [
          {"ten": "Jason Jardie", "chuc_vu": "Secretary", "anh": "2025-secretary.png"},
          {"ten": "Eunice Kim", "chuc_vu": "Vice president", "anh": "2025-vice-president.png"},
          {"ten": "Zoe Mcclain", "chuc_vu": "Social media", "anh": "2024-social-media.png"},
+         {"ten": "Hyoung Cho", "chuc_vu": "Instructor", "anh": "2024-instructor.png"},
 
 
      ]},

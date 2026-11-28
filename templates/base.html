@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
 </head>
@@ -64,6 +64,19 @@
       album.addEventListener("scroll", capNhat);
       window.addEventListener("resize", capNhat);
       capNhat();
+    });
+  </script>
+  <script>
+    // Hiệu ứng: cuộn tới đâu hiện tới đó (cuộn lên rồi xuống lại thì hiện lại)
+    const quanSat = new IntersectionObserver(ds => ds.forEach(muc => {
+      muc.target.classList.toggle("da-hien", muc.isIntersecting);
+    }), { threshold: 0.15, rootMargin: "0px 0px -10% 0px" });
+
+    document.querySelectorAll(".card, .menu-card, .about, .tl-item, .question, .gq-the").forEach(el => {
+      const thuTu = [...el.parentElement.children].indexOf(el) % 4;
+      el.style.setProperty("--tre", thuTu * 90 + "ms");
+      el.classList.add("hien-dan");
+      quanSat.observe(el);
     });
   </script>
 </body>
