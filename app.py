@@ -34,7 +34,7 @@ BAN_HOI_DONG = [
      "gioi_thieu": "Sophomore, Biomedical Engineering", "anh": "secretary.jpg"},
     {"ten": "Kevin Jones", "chuc_vu": "Event Coordinator", "dai": "Light Blue Belt",
      "gioi_thieu": "Senior, Integrated Health Studies Pre-Med", "anh": "event-coordinator.jpg"},
-    {"ten": "Miguel Mendoza", "chuc_vu": "Instructor","dai": "5th Degree Black Belt", "anh": "2025-coach.png"},
+    {"ten": "Miguel Mendoza", "chuc_vu": "Instructor", "dai": "5th Degree Black Belt", "gioi_thieu": "Head instructor of the club", "anh": "2025-coach.png"},
 ]
 # Timeline: xếp từ cũ tới mới. Ảnh album bỏ vào static/images/timeline/<tên album>/
 # Ảnh ban hội đồng cũ bỏ vào static/images/ rồi ghi đúng tên file vào "anh"
