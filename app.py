@@ -242,8 +242,7 @@ def events():
     ds = [sk for sk in SU_KIEN if not sk.get("fundraising")]   # bỏ sự kiện gây quỹ
     for sk in ds:
         sk["nhom_anh"] = lay_album(sk.get("album", ""))
-    return render_template("events.html", events=ds)
-
+    return render_template("events.html", su_kien=ds)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

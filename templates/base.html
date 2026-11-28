@@ -23,9 +23,9 @@
     <label for="menu-toggle" class="menu-btn">☰</label>
     <nav>
       <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About us</a>
-      <a href="{{ url_for('ban_hoi_dong') }}" class="{{ 'active' if request.endpoint == 'ban_hoi_dong' }}">The Executive Board</a>
-      <a href="{{ url_for('trac_nghiem') }}" class="{{ 'active' if request.endpoint == 'trac_nghiem' }}">Fun quizz</a>
-      <a href="{{ url_for('su_kien') }}" class="{{ 'active' if request.endpoint == 'su_kien' }}">Events</a>
+      <a href="{{ url_for('theboard') }}" class="{{ 'active' if request.endpoint == 'theboard' }}">The Executive Board</a>
+      <a href="{{ url_for('funquizz') }}" class="{{ 'active' if request.endpoint == 'funquizz' }}">Fun quizz</a>
+      <a href="{{ url_for('events') }}" class="{{ 'active' if request.endpoint == 'events' }}">Events</a>
       <a href="{{ url_for('timeline') }}" class="{{ 'active' if request.endpoint == 'timeline' }}">Timeline</a>
       <a href="{{ url_for('get_involved') }}" class="{{ 'active' if request.endpoint == 'get_involved' }}">Get Involved</a>
     </nav>
